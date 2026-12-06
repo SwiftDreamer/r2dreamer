@@ -14,6 +14,8 @@ device: ${device}
 
 # height and width of depth image
 size: [48, 80]
+# Depth camera range
+depth_range: [0.6, 6.0]
 
 # drone tasks use both image and vector for state
 # state vector o^s: (15,) float

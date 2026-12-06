@@ -172,6 +172,16 @@ def _resize_images(images: torch.Tensor, target_size: tuple[int, int]) -> torch.
     return x
 
 
+def _depth_to_uint8(depth: torch.Tensor, near: float, far: float) -> torch.Tensor:
+    """Map metric depth [near, far](m) to uint8 [0, 255] for the dreamer model. 
+    In the case of AirDreamer near = 0.6 and far = 6.
+    We clip any invalid values to the far value.
+    """
+    depth = torch.nan_to_num(depth.float(), nan=far, posinf=far, neginf=near)
+    depth = depth.clamp(near, far)
+    return ((depth - near) / (far - near) * 255.0).round().to(torch.uint8)
+
+
 class IsaacLabVecEnv:
     """ParallelEnv-compatible wrapper around a vectorized IsaacLab env (all tensors on GPU)."""
 
@@ -180,6 +190,7 @@ class IsaacLabVecEnv:
         env: Any,
         simulation_app: Any | None = None,
         image_size: tuple[int, int] | None = None,
+        depth_range: tuple[float, float] | None = None,
     ):
         self._env = env
         self._unwrapped_env = env.unwrapped
@@ -188,6 +199,18 @@ class IsaacLabVecEnv:
         self._num_envs: int = self._unwrapped_env.num_envs
         self._device: torch.device = self._unwrapped_env.device
         self._has_tiled_camera: bool = getattr(self._unwrapped_env, "_has_tiled_camera", False)
+        self._depth_range: tuple[float, float] | None = None
+
+        # If depth range is not None, then the input is from a depth camera
+        if depth_range is not None:
+            near, far = (float(x) for x in depth_range)
+            if not 0.0 <= near < far:
+                raise ValueError(f"depth_range must satisfy 0 <= near < far, got {depth_range}.")
+            if self._has_tiled_camera:
+                # Having something named tiled_camera leads to a cartpole style RL assumption
+                # where the only observation is an image
+                raise ValueError("depth_range is set but the scene has a sensor named 'tiled_camera', which triggers camera injection and breaks drone config.")
+            self._depth_range = (near, far)
 
         # IsaacLab requires reset() before the first step().
         self._env.reset()
@@ -245,12 +268,26 @@ class IsaacLabVecEnv:
         shape = self._unwrapped_env.single_action_space.shape
         return gym.spaces.Box(-1.0, 1.0, shape=shape, dtype=np.float32)
 
+    # This Dreamer implementation expects images to be in unint8 [0, 255]
+    # So convert depth image to uint8 while checking that input format is correct
+    def _encode_depth(self, val: torch.Tensor) -> torch.Tensor:
+        """Validate the depth-mode contract and encode metric depth (N,H,W,1) to uint8."""
+        if val.ndim != 4 or val.shape[-1] != 1:
+            raise ValueError(f"depth_range set -> 'image' must be depth of shape (N, H, W, 1); got {tuple(val.shape)}.")
+        if not val.is_floating_point():
+            raise ValueError(f"depth_range set -> 'image' must be depth in float; got {val.dtype}.")
+        return _depth_to_uint8(val, *self._depth_range)
+
     def _process_obs(self, obs_dict: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
-        """Fix dtypes, resize images, lift 1-D → (B,1)."""
+        """Fix dtypes, encode depth, resize images, lift 1-D → (B,1)."""
         data: dict[str, torch.Tensor] = {}
         for key, val in obs_dict.items():
             if val.dtype == torch.float64:
                 val = val.float()
+            # Convert depth range to uint8 range
+            if key == "image":
+                if self._depth_range is not None:
+                    val = self._encode_depth(val)
             if key == "image" and self._image_size is not None and val.ndim == 4:
                 h, w = self._image_size
                 if val.shape[1] != h or val.shape[2] != w:

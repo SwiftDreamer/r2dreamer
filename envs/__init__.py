@@ -40,7 +40,13 @@ def _make_isaaclab_envs(config):
 
     raw_env = create_isaaclab_env(config)
 
-    train_envs = IsaacLabVecEnv(raw_env, simulation_app=sim_app, image_size=tuple(config.size))
+    depth_range = getattr(config, "depth_range", None)
+    train_envs = IsaacLabVecEnv(
+        raw_env,
+        simulation_app=sim_app,
+        image_size=tuple(config.size),
+        depth_range=tuple(depth_range) if depth_range is not None else None,
+    )
 
     # Ensure the SimulationApp is shut down cleanly on process exit.
     atexit.register(train_envs.close)
