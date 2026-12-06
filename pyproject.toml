@@ -9,6 +9,8 @@ description = "R2-Dreamer: Redundancy-Reduced World Models without Decoders or A
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "torch==2.8.0",
+    # torch+xpu's Triton backend; listed directly so [tool.uv.sources] can route it to the XPU index
+    "pytorch-triton-xpu==3.4.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
     "torchrl==0.9.2",
     "tensordict==0.9.1",
     "ruamel.yaml==0.17.4",
@@ -45,3 +47,18 @@ override-dependencies = [
     "torch==2.8.0",
     "pywin32==306; sys_platform == 'win32'",
 ]
+# flatdict (pulled in by isaaclab) ships only an sdist whose setup.py imports
+# pkg_resources, removed in setuptools 81. uv locks every extra at once, so
+# this breaks `uv lock`/`uv run` even when isaaclab is never installed.
+build-constraint-dependencies = ["setuptools<81"]
+
+# Intel GPU (xe driver) support: take torch from PyTorch's XPU wheel index
+# (published for x86_64 Linux only; other platforms keep PyPI torch).
+[[tool.uv.index]]
+name = "pytorch-xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+pytorch-triton-xpu = [{ index = "pytorch-xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
