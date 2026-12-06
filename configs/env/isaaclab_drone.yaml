@@ -1,0 +1,26 @@
+# Isaaclab drone navigation environment config from AirDreamer
+# run with model=size100M as concluded in the AirDreamer
+
+task: "isaaclab_Isaac-Drone-Nav" # Assumed task name
+steps: 1.01e6
+env_num: 16
+eval_episode_num: 0  # Eval not yet supported for IsaacLab
+action_repeat: 1
+train_ratio: 512
+headless: True
+
+seed: ${seed}
+device: ${device}
+
+# height and width of depth image
+size: [48, 80]
+
+# drone tasks use both image and vector for state
+# state vector o^s: (15,) float
+# depth image o^d: (48, 80, 1) in [0.6, 6]
+encoder:
+  mlp_keys: "state"
+  cnn_keys: "image"
+decoder:
+  mlp_keys: "state"
+  cnn_keys: "image"
