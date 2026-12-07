@@ -22,6 +22,7 @@ class Dreamer(nn.Module):
         super().__init__()
         self.device = torch.device(config.device)
         self.act_entropy = float(config.act_entropy)
+        self.act_smooth = float(config.act_smooth)
         self.kl_free = float(config.kl_free)
         self.imag_horizon = int(config.imag_horizon)
         self.horizon = int(config.horizon)
@@ -400,7 +401,15 @@ class Dreamer(nn.Module):
         # (B*T, T_imag-1, 1)
         logpi = policy.log_prob(imag_action)[:, :-1].unsqueeze(-1)
         entropy = policy.entropy()[:, :-1].unsqueeze(-1)
-        losses["policy"] = torch.mean(weight[:, :-1].detach() * -(logpi * adv.detach() + self.act_entropy * entropy))
+        policy_obj = logpi * adv.detach() + self.act_entropy * entropy
+        if self.act_smooth > 0.0 and not self.act_discrete:
+            # AirDreamer smoothness regularizer on consecutive policy means: ||mu_t - mu_{t-1}||^2
+            # (B*T, T_imag, A) -> (B*T, T_imag-1, 1)
+            mu = policy.mean
+            smooth = (mu[:, 1:] - mu[:, :-1]).pow(2).sum(dim=-1, keepdim=True)
+            policy_obj = policy_obj - self.act_smooth * smooth
+            metrics["action_smooth"] = torch.mean(smooth)
+        losses["policy"] = torch.mean(weight[:, :-1].detach() * -policy_obj)
 
         imag_value_dist = self.value(imag_feat)
         # (B*T, T_imag, 1)

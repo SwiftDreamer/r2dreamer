@@ -1,4 +1,5 @@
 act_entropy: 3e-4
+act_smooth: 5e-2
 kl_free: 1.0
 imag_horizon: 15
 horizon: 333
