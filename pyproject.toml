@@ -8,9 +8,6 @@ version = "0.1.0"
 description = "R2-Dreamer: Redundancy-Reduced World Models without Decoders or Augmentation"
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    "torch==2.8.0",
-    # torch+xpu's Triton backend; listed directly so [tool.uv.sources] can route it to the XPU index
-    "pytorch-triton-xpu==3.4.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
     "torchrl==0.9.2",
     "tensordict==0.9.1",
     "ruamel.yaml==0.17.4",
@@ -24,13 +21,21 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+xpu = [
+    "torch==2.8.0",
+    # torch+xpu's Triton backend; listed directly so [tool.uv.sources] can route it to the XPU index
+    "pytorch-triton-xpu==3.4.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+cuda = [
+    "torch==2.8.0",
+]
 dmc = ["dm_control==1.0.28", "mujoco==3.3.0"]
 atari = ["ale_py==0.11.2", "opencv-python==4.7.0.72"]
 crafter = ["crafter==1.8.0"]
 metaworld = ["metaworld==3.0.0", "mujoco==3.3.0"]
 memorymaze = ["memory_maze==1.0.3", "mujoco==3.3.0", "dm_control==1.0.28", "gym==0.26.2"]
 isaaclab = ["isaaclab[isaacsim,all]==2.3.2"]
-all = ["r2dreamer[dmc,atari,crafter,metaworld,memorymaze,isaaclab]"]
+all = ["r2dreamer[dmc,atari,crafter,metaworld,memorymaze]"]
 
 [dependency-groups]
 dev = ["pre-commit>=4"]
@@ -39,12 +44,14 @@ dev = ["pre-commit>=4"]
 include = ["envs*", "optim*"]
 
 [tool.uv]
+conflicts = [
+    [{ extra = "xpu" }, { extra = "cuda" }, { extra = "isaaclab" }],
+]
 # Always applied globally (uv has no per-extra scoping), but only has
 # practical effect when the isaaclab extra pulls in isaacsim-core, which
 # hard-pins torch==2.7.0, packaging==23.0, and pywin32 unconditionally.
 override-dependencies = [
     "packaging>=25.0,<26.0",
-    "torch==2.8.0",
     "pywin32==306; sys_platform == 'win32'",
 ]
 # flatdict (pulled in by isaaclab) ships only an sdist whose setup.py imports
@@ -52,13 +59,22 @@ override-dependencies = [
 # this breaks `uv lock`/`uv run` even when isaaclab is never installed.
 build-constraint-dependencies = ["setuptools<81"]
 
-# Intel GPU (xe driver) support: take torch from PyTorch's XPU wheel index
-# (published for x86_64 Linux only; other platforms keep PyPI torch).
+# GPU backend indexes (x86_64 Linux): pick via `--extra xpu` (Intel) or `--extra cuda` (NVIDIA).
 [[tool.uv.index]]
 name = "pytorch-xpu"
 url = "https://download.pytorch.org/whl/xpu"
 explicit = true
 
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
 [tool.uv.sources]
-torch = [{ index = "pytorch-xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
-pytorch-triton-xpu = [{ index = "pytorch-xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+torch = [
+    { index = "pytorch-xpu", extra = "xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+    { index = "pytorch-cu126", extra = "cuda", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
+pytorch-triton-xpu = [
+    { index = "pytorch-xpu", extra = "xpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
