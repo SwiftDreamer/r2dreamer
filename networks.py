@@ -380,16 +380,6 @@ class MLPHead(nn.Module):
         return self._dist(self.last(self.mlp(x)))
 
 
-class Projector(nn.Module):
-    def __init__(self, in_ch1, in_ch2):
-        super().__init__()
-        self.w = nn.Linear(in_ch1, in_ch2, bias=False)
-        self.apply(weight_init_)
-
-    def forward(self, x):
-        return self.w(x)
-
-
 class ReturnEMA(nn.Module):
     """running mean and std"""
 
