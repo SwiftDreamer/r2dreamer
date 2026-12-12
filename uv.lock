@@ -1965,8 +1965,7 @@ name = "nvidia-cublas-cu12"
 version = "12.6.4.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/af/eb/ff4b8c503fa1f1796679dce648854d58751982426e4e4b37d6fce49d259c/nvidia_cublas_cu12-12.6.4.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:08ed2686e9875d01b58e3cb379c6896df8e76c75e0d4a7f7dace3d7b6d9ef8eb", size = 393138322, upload-time = "2024-11-20T17:40:25.65Z" },
@@ -1979,7 +1978,8 @@ name = "nvidia-cublas-cu12"
 version = "12.8.4.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/29/99/db44d685f0e257ff0e213ade1964fc459b4a690a73293220e98feb3307cf/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:b86f6dd8935884615a0683b663891d43781b819ac4f2ba2b0c9604676af346d0", size = 590537124, upload-time = "2025-03-07T01:43:53.556Z" },
@@ -1992,8 +1992,7 @@ name = "nvidia-cuda-cupti-cu12"
 version = "12.6.80"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e6/8b/2f6230cb715646c3a9425636e513227ce5c93c4d65823a734f4bb86d43c3/nvidia_cuda_cupti_cu12-12.6.80-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:166ee35a3ff1587f2490364f90eeeb8da06cd867bd5b701bf7f9a02b78bc63fc", size = 8236764, upload-time = "2024-11-20T17:35:41.03Z" },
@@ -2008,7 +2007,8 @@ name = "nvidia-cuda-cupti-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d5/1f/b3bd73445e5cb342727fd24fe1f7b748f690b460acadc27ea22f904502c8/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4412396548808ddfed3f17a467b104ba7751e6b58678a4b840675c56d21cf7ed", size = 9533318, upload-time = "2025-03-07T01:40:10.421Z" },
@@ -2021,8 +2021,7 @@ name = "nvidia-cuda-nvrtc-cu12"
 version = "12.6.77"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f4/2f/72df534873235983cc0a5371c3661bebef7c4682760c275590b972c7b0f9/nvidia_cuda_nvrtc_cu12-12.6.77-py3-none-manylinux2014_aarch64.whl", hash = "sha256:5847f1d6e5b757f1d2b3991a01082a44aad6f10ab3c5c0213fa3e25bddc25a13", size = 23162955, upload-time = "2024-10-01T16:59:50.922Z" },
@@ -2035,7 +2034,8 @@ name = "nvidia-cuda-nvrtc-cu12"
 version = "12.8.93"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/05/6b/32f747947df2da6994e999492ab306a903659555dddc0fbdeb9d71f75e52/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:a7756528852ef889772a84c6cd89d41dfa74667e24cca16bb31f8f061e3e9994", size = 88040029, upload-time = "2025-03-07T01:42:13.562Z" },
@@ -2048,8 +2048,7 @@ name = "nvidia-cuda-runtime-cu12"
 version = "12.6.77"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8f/ea/590b2ac00d772a8abd1c387a92b46486d2679ca6622fd25c18ff76265663/nvidia_cuda_runtime_cu12-12.6.77-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6116fad3e049e04791c0256a9778c16237837c08b27ed8c8401e2e45de8d60cd", size = 908052, upload-time = "2024-11-20T17:35:19.905Z" },
@@ -2064,7 +2063,8 @@ name = "nvidia-cuda-runtime-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7c/75/f865a3b236e4647605ea34cc450900854ba123834a5f1598e160b9530c3a/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:52bf7bbee900262ffefe5e9d5a2a69a30d97e2bc5bb6cc866688caa976966e3d", size = 965265, upload-time = "2025-03-07T01:39:43.533Z" },
@@ -2080,7 +2080,7 @@ resolution-markers = [
     "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 dependencies = [
-    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/99/93/a201a12d3ec1caa8c6ac34c1c2f9eeb696b886f0c36ff23c638b46603bd0/nvidia_cudnn_cu12-9.5.1.17-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:9fd4584468533c61873e5fda8ca41bac3a38bcb2d12350830c69b0a96a7e4def", size = 570523509, upload-time = "2024-10-25T19:53:03.148Z" },
@@ -2097,8 +2097,7 @@ resolution-markers = [
     "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 dependencies = [
-    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cublas-cu12", version = "12.8.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cublas-cu12", version = "12.8.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fa/41/e79269ce215c857c935fd86bcfe91a451a584dfc27f1e068f568b9ad1ab7/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:c9132cc3f8958447b4910a1720036d9eff5928cc3179b0a51fb6d167c6cc87d8", size = 705026878, upload-time = "2025-06-06T21:52:51.348Z" },
@@ -2111,11 +2110,10 @@ name = "nvidia-cufft-cu12"
 version = "11.3.0.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or platform_machine == 'x86_64' and sys_platform == 'linux' and (extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-isaaclab') or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1f/37/c50d2b2f2c07e146776389e3080f4faf70bcc4fa6e19d65bb54ca174ebc3/nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d16079550df460376455cba121db6564089176d9bac9e4f360493ca4741b22a6", size = 200164144, upload-time = "2024-11-20T17:40:58.288Z" },
@@ -2130,10 +2128,11 @@ name = "nvidia-cufft-cu12"
 version = "11.3.3.83"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/bc/7771846d3a0272026c416fbb7e5f4c1f146d6d80704534d0b187dd6f4800/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:848ef7224d6305cdb2a4df928759dca7b1201874787083b6e7550dd6765ce69a", size = 193109211, upload-time = "2025-03-07T01:44:56.873Z" },
@@ -2146,8 +2145,7 @@ name = "nvidia-cufile-cu12"
 version = "1.11.1.6"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/66/cc9876340ac68ae71b15c743ddb13f8b30d5244af344ec8322b449e35426/nvidia_cufile_cu12-1.11.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:cc23469d1c7e52ce6c1d55253273d32c565dd22068647f3aa59b3c6b005bf159", size = 1142103, upload-time = "2024-11-20T17:42:11.83Z" },
@@ -2159,7 +2157,8 @@ name = "nvidia-cufile-cu12"
 version = "1.13.1.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bb/fe/1bcba1dfbfb8d01be8d93f07bfc502c93fa23afa6fd5ab3fc7c1df71038a/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:1d069003be650e131b21c932ec3d8969c1715379251f8d23a1860554b1cb24fc", size = 1197834, upload-time = "2025-03-07T01:45:50.723Z" },
@@ -2171,8 +2170,7 @@ name = "nvidia-curand-cu12"
 version = "10.3.7.77"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/42/ac/36543605358a355632f1a6faa3e2d5dfb91eab1e4bc7d552040e0383c335/nvidia_curand_cu12-10.3.7.77-py3-none-manylinux2014_aarch64.whl", hash = "sha256:6e82df077060ea28e37f48a3ec442a8f47690c7499bff392a5938614b56c98d8", size = 56289881, upload-time = "2024-10-01T17:04:18.981Z" },
@@ -2187,7 +2185,8 @@ name = "nvidia-curand-cu12"
 version = "10.3.9.90"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/45/5e/92aa15eca622a388b80fbf8375d4760738df6285b1e92c43d37390a33a9a/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:dfab99248034673b779bc6decafdc3404a8a6f502462201f2f31f11354204acd", size = 63625754, upload-time = "2025-03-07T01:46:10.735Z" },
@@ -2200,13 +2199,12 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.1.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 dependencies = [
-    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or platform_machine == 'x86_64' and sys_platform == 'linux' and (extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-isaaclab') or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cusparse-cu12", version = "12.5.4.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or platform_machine == 'x86_64' and sys_platform == 'linux' and (extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-isaaclab') or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or platform_machine == 'x86_64' and sys_platform == 'linux' and (extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-isaaclab') or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cusparse-cu12", version = "12.5.4.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/93/17/dbe1aa865e4fdc7b6d4d0dd308fdd5aaab60f939abfc0ea1954eac4fb113/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl", hash = "sha256:0ce237ef60acde1efc457335a2ddadfd7610b892d94efee7b776c64bb1cac9e0", size = 157833628, upload-time = "2024-10-01T17:05:05.591Z" },
@@ -2221,12 +2219,13 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.3.90"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 dependencies = [
-    { name = "nvidia-cublas-cu12", version = "12.8.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cusparse-cu12", version = "12.5.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cublas-cu12", version = "12.8.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cusparse-cu12", version = "12.5.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/32/f7cd6ce8a7690544d084ea21c26e910a97e077c9b7f07bf5de623ee19981/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:db9ed69dbef9715071232caa9b69c52ac7de3a95773c2db65bdba85916e4e5c0", size = 267229841, upload-time = "2025-03-07T01:46:54.356Z" },
@@ -2239,11 +2238,10 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.4.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or platform_machine == 'x86_64' and sys_platform == 'linux' and (extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-isaaclab') or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/eb/6681efd0aa7df96b4f8067b3ce7246833dd36830bb4cec8896182773db7d/nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d25b62fb18751758fe3c93a4a08eff08effedfe4edf1c6bb5afd0890fe88f887", size = 216451147, upload-time = "2024-11-20T17:44:18.055Z" },
@@ -2258,10 +2256,11 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.8.93"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bc/f7/cd777c4109681367721b00a106f491e0d0d15cfa1fd59672ce580ce42a97/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:9b6c161cb130be1a07a27ea6923df8141f3c295852f4b260c65f18f3e0a091dc", size = 288117129, upload-time = "2025-03-07T01:47:40.407Z" },
@@ -2326,8 +2325,7 @@ name = "nvidia-nvjitlink-cu12"
 version = "12.6.85"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9d/d7/c5383e47c7e9bf1c99d5bd2a8c935af2b6d705ad831a7ec5c97db4d82f4f/nvidia_nvjitlink_cu12-12.6.85-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:eedc36df9e88b682efe4309aa16b5b4e78c2407eac59e8c10a6a47535164369a", size = 19744971, upload-time = "2024-11-20T17:46:53.366Z" },
@@ -2340,7 +2338,8 @@ name = "nvidia-nvjitlink-cu12"
 version = "12.8.93"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f6/74/86a07f1d0f42998ca31312f998bd3b9a7eff7f52378f4f270c8679c77fb9/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:81ff63371a7ebd6e6451970684f916be2eab07321b73c9d244dc2b4da7f73b88", size = 39254836, upload-time = "2025-03-07T01:49:55.661Z" },
@@ -2353,8 +2352,7 @@ name = "nvidia-nvtx-cu12"
 version = "12.6.77"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
-    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b9/93/80f8a520375af9d7ee44571a6544653a176e53c2b8ccce85b97b83c2491b/nvidia_nvtx_cu12-12.6.77-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f44f8d86bb7d5629988d61c8d3ae61dddb2015dee142740536bc7481b022fe4b", size = 90549, upload-time = "2024-11-20T17:38:17.387Z" },
@@ -2369,7 +2367,8 @@ name = "nvidia-nvtx-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+    "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu')",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/c0/1b303feea90d296f6176f32a2a70b5ef230f9bdeb3a72bddb0dc922dc137/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d7ad891da111ebafbf7e015d34879f7112832fc239ff0d7d776b6cb685274615", size = 91161, upload-time = "2025-03-07T01:42:23.922Z" },
@@ -3150,7 +3149,7 @@ crafter = [
 ]
 cuda = [
     { name = "torch", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'x86_64' or sys_platform != 'linux') and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "torch", version = "2.8.0+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "torch", version = "2.8.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 dmc = [
     { name = "dm-control" },
@@ -3205,7 +3204,7 @@ requires-dist = [
     { name = "setuptools", specifier = "==77.0.3" },
     { name = "tensorboard", specifier = ">=2.20,<3" },
     { name = "tensordict", specifier = "==0.9.1" },
-    { name = "torch", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'cuda'", specifier = "==2.8.0", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "r2dreamer", extra = "cuda" } },
+    { name = "torch", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'cuda'", specifier = "==2.8.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "r2dreamer", extra = "cuda" } },
     { name = "torch", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'xpu'", specifier = "==2.8.0", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "r2dreamer", extra = "xpu" } },
     { name = "torch", marker = "(platform_machine != 'x86_64' or sys_platform != 'linux') and extra == 'cuda'", specifier = "==2.8.0" },
     { name = "torch", marker = "(platform_machine != 'x86_64' or sys_platform != 'linux') and extra == 'xpu'", specifier = "==2.8.0" },
@@ -3550,7 +3549,7 @@ dependencies = [
     { name = "pyvers" },
     { name = "torch", version = "2.7.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-9-r2dreamer-isaaclab' or (extra == 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-xpu')" },
     { name = "torch", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'x86_64' or sys_platform != 'linux') and extra != 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu' or extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'" },
-    { name = "torch", version = "2.8.0+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "torch", version = "2.8.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "torch", version = "2.8.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
@@ -3683,8 +3682,8 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.8.0+cu126"
-source = { registry = "https://download.pytorch.org/whl/cu126" }
+version = "2.8.0+cu128"
+source = { registry = "https://download.pytorch.org/whl/cu128" }
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
@@ -3693,27 +3692,27 @@ dependencies = [
     { name = "fsspec", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "jinja2", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "networkx", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cublas-cu12", version = "12.6.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cuda-cupti-cu12", version = "12.6.80", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cuda-nvrtc-cu12", version = "12.6.77", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cuda-runtime-cu12", version = "12.6.77", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cublas-cu12", version = "12.8.4.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cuda-cupti-cu12", version = "12.8.90", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cuda-nvrtc-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cuda-runtime-cu12", version = "12.8.90", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "nvidia-cudnn-cu12", version = "9.10.2.21", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cufft-cu12", version = "11.3.0.4", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cufile-cu12", version = "1.11.1.6", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-curand-cu12", version = "10.3.7.77", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cusolver-cu12", version = "11.7.1.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-cusparse-cu12", version = "12.5.4.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cufft-cu12", version = "11.3.3.83", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cufile-cu12", version = "1.13.1.3", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-curand-cu12", version = "10.3.9.90", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cusolver-cu12", version = "11.7.3.90", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-cusparse-cu12", version = "12.5.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "nvidia-cusparselt-cu12", version = "0.7.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "nvidia-nccl-cu12", version = "2.27.3", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-nvjitlink-cu12", version = "12.6.85", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
-    { name = "nvidia-nvtx-cu12", version = "12.6.77", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvjitlink-cu12", version = "12.8.93", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "nvidia-nvtx-cu12", version = "12.8.90", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "sympy", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "triton", version = "3.4.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "typing-extensions", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cu126/torch-2.8.0%2Bcu126-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:542cdbf042aaf5d6ddbed43cb8cd8c4df1e586bebb1338f5dcba14fa52830d3c", upload-time = "2025-10-01T23:37:42Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu126/torch-2.8.0%2Bcu126-cp311-cp311-win_amd64.whl", hash = "sha256:cfb2c640a8955fbd8686c056802f53a512b610c098960d6dad5800cbc16c02b6", upload-time = "2025-10-01T23:38:13Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:039b9dcdd6bdbaa10a8a5cd6be22c4cb3e3589a341e5f904cbb571ca28f55bed", upload-time = "2025-10-01T23:49:06Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp311-cp311-win_amd64.whl", hash = "sha256:34c55443aafd31046a7963b63d30bc3b628ee4a704f826796c865fdfd05bb596", upload-time = "2025-10-01T23:49:30Z" },
 ]
 
 [[package]]
@@ -3782,7 +3781,7 @@ dependencies = [
     { name = "tensordict" },
     { name = "torch", version = "2.7.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-9-r2dreamer-isaaclab' or (extra == 'extra-9-r2dreamer-cuda' and extra == 'extra-9-r2dreamer-xpu')" },
     { name = "torch", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'x86_64' or sys_platform != 'linux') and extra != 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu' or extra != 'extra-9-r2dreamer-cuda' and extra != 'extra-9-r2dreamer-isaaclab' and extra != 'extra-9-r2dreamer-xpu'" },
-    { name = "torch", version = "2.8.0+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "torch", version = "2.8.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-cuda' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
     { name = "torch", version = "2.8.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-xpu' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
@@ -3879,7 +3878,7 @@ resolution-markers = [
     "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 dependencies = [
-    { name = "setuptools", marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
+    { name = "setuptools", marker = "platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-r2dreamer-isaaclab' or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-cuda' and (extra == 'extra-9-r2dreamer-isaaclab' or extra == 'extra-9-r2dreamer-xpu') or extra == 'extra-9-r2dreamer-isaaclab' and extra == 'extra-9-r2dreamer-xpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3c/c5/4874a81131cc9e934d88377fbc9d24319ae1fb540f3333b4e9c696ebc607/triton-3.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3161a2bf073d6b22c4e2f33f951f3e5e3001462b2570e6df9cd57565bdec2984", size = 156528461, upload-time = "2025-04-09T20:27:32.599Z" },
