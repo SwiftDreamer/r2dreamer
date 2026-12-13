@@ -119,7 +119,7 @@ class Dreamer(nn.Module):
         self.clone_and_freeze()
         if config.compile:
             print("Compiling update function with torch.compile...")
-            self._cal_grad = torch.compile(self._cal_grad, mode="reduce-overhead")
+            self._cal_grad = torch.compile(self._cal_grad, mode="default")
 
     def _update_slow_target(self):
         """Update slow-moving value target network."""

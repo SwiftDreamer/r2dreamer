@@ -9,14 +9,15 @@ import torch.nn.functional as F
 from tensordict import TensorDict
 
 
-def create_isaaclab_env(config: Any) -> Any:
-    """Create a patched IsaacLab gym env. AppLauncher must already be created."""
+def create_isaaclab_env(config: Any, env_cfg: Any = None) -> Any:
+    """Create a patched IsaacLab gym env. Simulation runtime must already be launched."""
     import isaaclab_tasks  # noqa: F401  — registers gym entries
     from isaaclab_tasks.utils import parse_env_cfg
 
     # "isaaclab_Isaac-Cartpole-RGB-Camera-Direct-v0" → "Isaac-Cartpole-RGB-Camera-Direct-v0"
     gym_id = str(config.task).split("_", 1)[1]
-    env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=int(config.env_num))
+    if env_cfg is None:
+        env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=int(config.env_num))
     env = gym.make(gym_id, cfg=env_cfg)
     _patch_env(env.unwrapped)
 
@@ -185,11 +186,14 @@ class IsaacLabVecEnv:
         self,
         env: Any,
         simulation_app: Any | None = None,
+        sim_ctx: Any | None = None,
         image_size: tuple[int, int] | None = None,
     ):
         self._env = env
         self._unwrapped_env = env.unwrapped
         self._app = simulation_app
+        self._sim_ctx = sim_ctx
+        self._closed = False
         self._image_size = tuple(image_size) if image_size is not None else None
         self._num_envs: int = self._unwrapped_env.num_envs
         self._device: torch.device = self._unwrapped_env.device
@@ -321,8 +325,13 @@ class IsaacLabVecEnv:
         return td, episode_done
 
     def close(self) -> None:
-        """Close env and optionally shut down SimulationApp."""
+        """Close env and shut down SimulationApp / launch_simulation context."""
+        if self._closed:
+            return
+        self._closed = True
         if hasattr(self._env, "close"):
             self._env.close()
         if self._app is not None:
             self._app.close()
+        if self._sim_ctx is not None:
+            self._sim_ctx.__exit__(None, None, None)

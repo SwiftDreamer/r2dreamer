@@ -29,18 +29,39 @@ def _make_isaaclab_envs(config):
             "IsaacLab environments do not support separate eval envs yet. Set eval_episode_num: 0 in the env config."
         )
 
-    # AppLauncher must be created before any isaaclab.* module is imported.
-    from isaaclab.app import AppLauncher
-
     headless = getattr(config, "headless", True)
-    launcher = AppLauncher(headless=headless, enable_cameras=True)
-    sim_app = launcher.app
+    sim_app = None
+    sim_ctx = None
 
-    from envs.isaaclab import IsaacLabVecEnv, create_isaaclab_env
+    try:
+        from isaaclab.app import launch_simulation
+    except ImportError:
+        launch_simulation = None
 
-    raw_env = create_isaaclab_env(config)
+    if launch_simulation is not None:
+        # IsaacLab 3.0+: let launch_simulation pick kitless vs Kit automatically so Warp-rendered
+        # tasks avoid starting Omniverse Kit RTX (which slows CUDA kernel launches ~12x).
+        import isaaclab_tasks  # noqa: F401
+        from isaaclab_tasks.utils import parse_env_cfg
 
-    train_envs = IsaacLabVecEnv(raw_env, simulation_app=sim_app, image_size=tuple(config.size))
+        gym_id = str(config.task).split("_", 1)[1]
+        env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=int(config.env_num))
+        sim_ctx = launch_simulation(env_cfg, {"headless": headless})
+        sim_ctx.__enter__()
+        from envs.isaaclab import IsaacLabVecEnv, create_isaaclab_env
+
+        raw_env = create_isaaclab_env(config, env_cfg=env_cfg)
+    else:
+        # IsaacLab 2.x fallback: AppLauncher must be created before any isaaclab.* module is imported.
+        from isaaclab.app import AppLauncher
+
+        launcher = AppLauncher(headless=headless, enable_cameras=True)
+        sim_app = launcher.app
+        from envs.isaaclab import IsaacLabVecEnv, create_isaaclab_env
+
+        raw_env = create_isaaclab_env(config)
+
+    train_envs = IsaacLabVecEnv(raw_env, simulation_app=sim_app, sim_ctx=sim_ctx, image_size=tuple(config.size))
 
     # Ensure the SimulationApp is shut down cleanly on process exit.
     atexit.register(train_envs.close)
