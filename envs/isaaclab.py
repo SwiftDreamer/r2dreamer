@@ -93,8 +93,11 @@ def _patch_env(env: Any) -> None:
 
                 # Actually reset here.
                 original_cls._reset_idx(self, reset_ids)
-                if self.sim.has_rtx_sensors() and self.cfg.num_rerenders_on_reset > 0:
-                    for _ in range(self.cfg.num_rerenders_on_reset):
+                # IsaacLab 3.0 removed SimulationContext.has_rtx_sensors(); fall back to tiled_camera presence.
+                has_rtx = self.sim.has_rtx_sensors() if hasattr(self.sim, "has_rtx_sensors") else self._has_tiled_camera
+                num_rerenders = getattr(self.cfg, "num_rerenders_on_reset", 0)
+                if has_rtx and num_rerenders > 0 and hasattr(self.sim, "render"):
+                    for _ in range(num_rerenders):
                         self.sim.render()
 
                 # Refresh obs_buf with initial obs for reset envs. For ManagerBased envs we
@@ -136,6 +139,9 @@ def _patch_env(env: Any) -> None:
                     break
 
             if raw is not None:
+                # Ensure NHWC layout (N, H, W, C) in case a camera backend exposes NCHW.
+                if raw.ndim == 4 and raw.shape[-1] not in (1, 3, 4) and raw.shape[1] in (1, 3, 4):
+                    raw = raw.permute(0, 2, 3, 1)
                 if raw.shape[-1] == 4:
                     raw = raw[..., :3]  # RGBA → RGB
                 raw = self._normalize_camera(raw)
@@ -190,10 +196,12 @@ class IsaacLabVecEnv:
         self._has_tiled_camera: bool = getattr(self._unwrapped_env, "_has_tiled_camera", False)
 
         # IsaacLab requires reset() before the first step().
-        self._env.reset()
+        reset_obs, _ = self._env.reset()
+        if self._has_tiled_camera and isinstance(reset_obs, dict):
+            reset_obs = self._unwrapped_env._inject_camera_obs(reset_obs)
 
         # Build and cache spaces once (avoid re-creation on every property access).
-        self._observation_space = self._build_observation_space()
+        self._observation_space = self._build_observation_space(reset_obs)
         self._action_space = self._build_action_space()
 
     # --- ParallelEnv-compatible interface ---
@@ -210,7 +218,7 @@ class IsaacLabVecEnv:
     def action_space(self) -> gym.spaces.Box:
         return self._action_space
 
-    def _build_observation_space(self) -> gym.spaces.Dict:
+    def _build_observation_space(self, sample_obs: dict[str, torch.Tensor] | None = None) -> gym.spaces.Dict:
         """Single-env obs space with Dreamer flags. Camera envs: "policy" → "image" (resized)."""
         spaces: dict = {}
         for key, box in self._unwrapped_env.single_observation_space.spaces.items():
@@ -227,9 +235,15 @@ class IsaacLabVecEnv:
         # Override image space with target size and uint8 dtype.
         if "image" in spaces:
             orig_shape = spaces["image"].shape
+            if sample_obs is not None and "image" in sample_obs and sample_obs["image"].ndim == 4:
+                channels = int(sample_obs["image"].shape[-1])
+            elif len(orig_shape) == 3 and orig_shape[-1] not in (1, 3, 4) and orig_shape[0] in (1, 3, 4):
+                channels = int(orig_shape[0])
+            else:
+                channels = int(orig_shape[-1])
             if self._image_size is not None and len(orig_shape) == 3:
                 h, w = self._image_size
-                shape = (h, w, orig_shape[-1])
+                shape = (h, w, channels)
             else:
                 shape = orig_shape
             spaces["image"] = gym.spaces.Box(low=0, high=255, shape=shape, dtype=np.uint8)
