@@ -1,0 +1,250 @@
+# Self-contained configuration for Isaac Lab 3.0 Cartpole Camera (vision, no config inheritance).
+# Run inside the surf-prototyping container:
+#   ../surf-prototyping/sim python /work/train.py --config-name=isaac_cartpole
+# or inside `../surf-prototyping/sim shell`:
+#   python /work/train.py --config-name=isaac_cartpole
+
+defaults:
+  # Only disables Hydra's extra train.log file (train.py already writes console.log)
+  - override hydra/job_logging: disabled
+  - _self_
+
+# ==============================================================================
+# Run & Hardware
+# ==============================================================================
+logdir: logdir/isaac_cartpole_camera/${now:%Y-%m-%d}/${now:%H-%M-%S}
+seed: 0
+deterministic_run: False
+device: 'cuda:0'            # IsaacLab requires cuda:0; use CUDA_VISIBLE_DEVICES to pick GPU
+
+hydra:
+  run:
+    dir: ${logdir}
+
+batch_size: 16
+batch_length: 64
+
+# ==============================================================================
+# Environment (Isaac Lab 3.0 Cartpole Camera Direct — Vision)
+# ==============================================================================
+env:
+  task: "isaaclab_Isaac-Cartpole-Camera-Direct"
+  steps: 1.01e6             # Total env steps across all parallel envs
+  env_num: 16               # GPU-vectorized parallel envs
+  eval_episode_num: 0       # Eval envs are not supported for IsaacLab yet
+  action_repeat: 1
+  train_ratio: 512          # Gradient updates relative to collected data
+  headless: True
+
+  seed: ${seed}
+  device: ${device}
+
+  size: [64, 64]            # Resized target (H, W) for tiled_camera frames
+  encoder:
+    mlp_keys: '$^'          # Regex matching nothing (image-only env)
+    cnn_keys: 'image'       # envs/isaaclab.py injects tiled_camera output under "image"
+  decoder:
+    mlp_keys: '$^'
+    cnn_keys: 'image'
+
+# ==============================================================================
+# Replay Buffer
+# ==============================================================================
+buffer:
+  batch_size: ${batch_size}
+  batch_length: ${batch_length}
+  max_size: 5e5
+  device: ${device}
+  storage_device: ${device}
+  online: True
+  update_latents: False
+
+# ==============================================================================
+# Trainer
+# ==============================================================================
+trainer:
+  steps: ${env.steps}
+  pretrain: 0
+  eval_every: 1e4
+  eval_episode_num: ${env.eval_episode_num}
+  batch_size: ${batch_size}
+  batch_length: ${batch_length}
+  train_ratio: ${env.train_ratio}
+  video_pred_log: False
+  params_hist_log: False
+  update_log_every: 5e3
+  action_repeat: ${env.action_repeat}
+
+# ==============================================================================
+# Model (Dreamer size12M)
+# ==============================================================================
+model:
+  # Architecture scale (size12M)
+  deter: 2048
+  hidden: 256
+  discrete: 16
+  depth: 16
+  units: 256
+  act: 'SiLU'
+  norm: True
+
+  # World model & actor-critic hyperparameters
+  act_entropy: 3e-4
+  act_smooth: 5e-2          # AirDreamer continuous-action smoothness penalty
+  kl_free: 1.0
+  imag_horizon: 15
+  horizon: 333
+  lamb: 0.95
+  compile: True
+  log_grads: False
+  device: ${device}
+
+  # Optimizer (LaProp + AGC)
+  lr: 4e-5
+  agc: 0.3
+  pmin: 1e-3
+  eps: 1e-20
+  beta1: 0.9
+  beta2: 0.999
+  warmup: 1000
+  slow_target_update: 1
+  slow_target_fraction: 0.02
+
+  loss_scales:
+    recon: 1.0
+    rew: 1.0
+    con: 1.0
+    dyn: 1.0
+    rep: 0.1
+    policy: 1.0
+    value: 1.0
+    repval: 0.3
+
+  rssm:
+    stoch: 32
+    deter: ${model.deter}
+    hidden: ${model.hidden}
+    discrete: ${model.discrete}
+    img_layers: 2
+    obs_layers: 1
+    dyn_layers: 1
+    blocks: 8
+    act: ${model.act}
+    norm: ${model.norm}
+    unimix_ratio: 0.01
+    initial: 'learned'
+    device: ${device}
+
+  encoder:
+    mlp_keys: ${env.encoder.mlp_keys}
+    cnn_keys: ${env.encoder.cnn_keys}
+    mlp:
+      shape: null
+      layers: 3
+      units: ${model.units}
+      act: ${model.act}
+      norm: ${model.norm}
+      device: ${device}
+      outscale: null
+      symlog_inputs: True
+      name: 'mlp_encoder'
+    cnn:
+      act: ${model.act}
+      norm: ${model.norm}
+      kernel_size: 5
+      minres: 4
+      depth: ${model.depth}
+      mults: [2, 3, 4, 4]
+
+  decoder:
+    mlp_keys: ${env.decoder.mlp_keys}
+    cnn_keys: ${env.decoder.cnn_keys}
+    mlp_dist:
+      name: 'symlog_mse'
+    cnn_dist:
+      name: 'mse'
+    mlp:
+      shape: null
+      layers: 3
+      units: ${model.units}
+      act: ${model.act}
+      norm: ${model.norm}
+      dist:
+        name: 'identity'
+      device: ${device}
+      outscale: 1.0
+      symlog_inputs: False
+      name: 'mlp_decoder'
+    cnn:
+      depth: ${model.depth}
+      units: ${model.units}
+      bspace: 8
+      mults: [2, 3, 4, 4]
+      act: ${model.act}
+      norm: ${model.norm}
+      kernel_size: 5
+      minres: 4
+      outscale: 1.0
+
+  reward:
+    shape: [255,]
+    layers: 1
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    dist:
+      name: 'symexp_twohot'
+      bin_num: 255
+    outscale: 0.0
+    device: ${device}
+    symlog_inputs: False
+    name: 'reward'
+
+  cont:
+    shape: [1,]
+    layers: 1
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    dist:
+      name: 'binary'
+    outscale: 1.0
+    device: ${device}
+    symlog_inputs: False
+    name: 'cont'
+
+  actor:
+    shape: null
+    layers: 3
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    device: ${device}
+    dist:
+      cont:
+        name: 'bounded_normal'
+        min_std: 0.1
+        max_std: 1.0
+      disc:
+        name: 'onehot'
+        unimix_ratio: 0.01
+      multi_disc:
+        name: 'multi_onehot'
+        unimix_ratio: 0.01
+    outscale: 0.01
+    symlog_inputs: False
+    name: 'actor'
+
+  critic:
+    shape: [255,]
+    layers: 3
+    units: ${model.units}
+    act: ${model.act}
+    norm: ${model.norm}
+    device: ${device}
+    dist:
+      name: 'symexp_twohot'
+      bin_num: 255
+    outscale: 0.0
+    symlog_inputs: False
+    name: 'value'
