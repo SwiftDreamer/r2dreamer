@@ -11,6 +11,8 @@ import torch
 import torch.nn.functional as F
 from tensordict import TensorDict
 
+from . import tasks  # noqa: F401 - register local tasks with Gymnasium
+
 
 @contextlib.contextmanager
 def make_envs(config: omegaconf.DictConfig) -> Iterator[tuple[IsaacLabVecEnv, None]]:
@@ -192,7 +194,7 @@ class IsaacLabVecEnv:
         if self._has_tiled_camera and isinstance(reset_obs, dict):
             reset_obs = self._unwrapped_env._inject_camera_obs(reset_obs)
 
-        self._observation_space = self._build_observation_space(reset_obs)
+        self._observation_space = self._build_observation_space(self._process_obs(reset_obs))
         self._action_space = self._build_action_space()
 
     @property
@@ -207,34 +209,17 @@ class IsaacLabVecEnv:
     def action_space(self) -> gym.spaces.Box:
         return self._action_space
 
-    def _build_observation_space(self, sample_obs: dict[str, torch.Tensor] | None = None) -> gym.spaces.Dict:
-        """Single-env obs space with Dreamer flags. Camera envs: "policy" → "image" (resized)."""
-        spaces: dict = {}
-        for key, box in self._unwrapped_env.single_observation_space.spaces.items():
-            spaces[key] = gym.spaces.Box(
-                low=np.asarray(box.low, dtype=np.float32),
-                high=np.asarray(box.high, dtype=np.float32),
-                dtype=box.dtype,
-            )
+    def _build_observation_space(self, sample_obs: dict[str, torch.Tensor]) -> gym.spaces.Dict:
+        """Expose the policy inputs under the keys used by the encoder."""
+        spaces = self._unwrapped_env.single_observation_space.spaces
+        if isinstance(spaces.get("policy"), gym.spaces.Dict):
+            spaces = spaces["policy"].spaces
+        spaces = dict(spaces)
 
-        # Vision patch renames "policy" → "image" at runtime; mirror that here.
-        if self._has_tiled_camera and "policy" in spaces and "image" not in spaces:
-            spaces["image"] = spaces.pop("policy")
-
-        # Override image space with target size and uint8 dtype.
-        if "image" in spaces:
-            orig_shape = spaces["image"].shape
-            if sample_obs is not None and "image" in sample_obs and sample_obs["image"].ndim == 4:
-                channels = int(sample_obs["image"].shape[-1])
-            elif len(orig_shape) == 3 and orig_shape[-1] not in (1, 3, 4) and orig_shape[0] in (1, 3, 4):
-                channels = int(orig_shape[0])
-            else:
-                channels = int(orig_shape[-1])
-            if self._image_size is not None and len(orig_shape) == 3:
-                h, w = self._image_size
-                shape = (h, w, channels)
-            else:
-                shape = orig_shape
+        if self._has_tiled_camera and "image" in sample_obs:
+            spaces.pop("policy", None)
+        if "image" in sample_obs:
+            shape = tuple(sample_obs["image"].shape[1:])
             spaces["image"] = gym.spaces.Box(low=0, high=255, shape=shape, dtype=np.uint8)
 
         return gym.spaces.Dict(spaces)
@@ -248,8 +233,10 @@ class IsaacLabVecEnv:
         shape = self._unwrapped_env.single_action_space.shape
         return gym.spaces.Box(-1.0, 1.0, shape=shape, dtype=np.float32)
 
-    def _process_obs(self, obs_dict: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+    def _process_obs(self, obs_dict: dict) -> dict[str, torch.Tensor]:
         """Prepare a batch of observations for replay."""
+        if isinstance(obs_dict.get("policy"), dict):
+            obs_dict = obs_dict["policy"]
         data: dict[str, torch.Tensor] = {}
         for key, val in obs_dict.items():
             if val.dtype == torch.float64:

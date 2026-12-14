@@ -236,6 +236,9 @@ class Logger:
             name = name if isinstance(name, str) else name.decode("utf-8")
             if np.issubdtype(value.dtype, np.floating):
                 value = np.clip(255 * value, 0, 255).astype(np.uint8)
+            if value.shape[-1] == 1:
+                # the GIF encoder expects RGB
+                value = np.repeat(value, 3, axis=-1)
             B, T, H, W, C = value.shape
             value = value.transpose(1, 4, 2, 0, 3).reshape((1, T, C, H, B * W))
             self._writer.add_video(name, value, step, 16)

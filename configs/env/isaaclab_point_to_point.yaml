@@ -1,0 +1,19 @@
+task: "isaaclab_SwiftDreamer-PointToPoint"
+steps: 100000
+env_num: 1
+eval_episode_num: 0
+action_repeat: 1
+train_ratio: 32
+headless: true
+seed: ${seed}
+device: ${device}
+
+size: [64, 64]
+depth_range: [0.0, 10.0]  # meters
+
+encoder:
+  mlp_keys: "state"
+  cnn_keys: "image"
+decoder:
+  mlp_keys: "state"
+  cnn_keys: "image"

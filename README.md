@@ -12,13 +12,23 @@ Isaac Lab training. Set `SURF_PROJECT` in the runtime's `.env` to the absolute
 path of this checkout. The container mounts it at `/work` and supplies Python
 3.12, PyTorch and Isaac Lab.
 
-From `surf-prototyping/`, run Cartpole with a camera.
+Our first [point-to-point task](envs/tasks/point_to_point.py) has two boxes
+between the drone and a fixed goal. We give it a depth image, IMU readings
+and the goal relative to the drone. The relative goal comes from the
+simulator pose. On a real drone we'd have to estimate it.
+
+From `surf-prototyping/`, check the sensors and fly a scripted detour, then
+start training.
 
 ```bash
-./sim python /work/train.py --config-name=isaac_cartpole
+./sim python /work/runs/check_point_to_point.py
+./sim python /work/train.py --config-name=point_to_point
 ```
 
-See [Isaac Lab observations and resets](docs/isaaclab_env.md) for what goes into replay.
+For a short training check, append `env.steps=420`. The [training config](configs/point_to_point.yaml)
+uses one environment and the 12M model. See [the task description](docs/isaaclab_env.md)
+for the controls, reward and observations. To run Cartpole with a camera,
+use `--config-name=isaac_cartpole`.
 
 ## Other environments
 
@@ -52,6 +62,7 @@ See [tensor shapes](docs/tensor_shapes.md) for the notation we use in the code.
 | [Crafter](https://github.com/danijar/crafter) | Image | Discrete |1M| Survival environment to evaluates diverse agent abilities.|
 | [Memory Maze](https://github.com/jurgisp/memory-maze) | Image |Discrete |100M| 3D mazes to evaluate RL agents' long-term memory.|
 | [Isaac Lab 3](https://github.com/isaac-sim/IsaacLab) | State / Image | Continuous | 0.5M-1M | Cartpole with state observations or camera images. |
+| [Point-to-point flight](docs/isaaclab_env.md#point-to-point-flight) | Depth + state | Continuous | 100K | Fly around two boxes to reach a fixed goal. |
 
 Use Hydra to select a benchmark and a specific task using `env` and `env.task`, respectively.
 

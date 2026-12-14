@@ -5,6 +5,23 @@ Isaac Lab uses the task configuration to decide whether it needs to start
 Omniverse Kit. We pass the same configuration to `gym.make` and close the
 environment before the simulator shuts down.
 
+## Point-to-point flight
+
+The [drone](../envs/tasks/point_to_point.py) starts at `(0, 0, 1)` and
+has to reach `(6, 0, 1)`. The first box blocks the direct path. The second
+is a meter to the left of that path. The layout is fixed, so the policy
+could learn a single maneuver that works every time without using depth.
+
+At 20 Hz the policy commands forward, left and vertical velocity and a yaw
+rate. The limits are 1.5 m/s on each horizontal axis, 0.5 m/s vertically
+and 1.5 rad/s in yaw. We simulate a 1 kg box at 200 Hz and apply forces
+directly to track these commands. It can accelerate sideways without tilting.
+
+The reward is the decrease in distance to the goal in meters minus 0.01 per
+step. We add 10 for getting within 0.35 m of the goal or subtract 5 for
+coming within 0.25 m of a box or leaving the flight area. Either ends the
+episode. The time limit is 20 seconds.
+
 ## Why defer the reset?
 
 Suppose the drone flies into a wall. Isaac Lab normally resets the drone
@@ -33,9 +50,15 @@ frame to the history of every drone that kept flying.
 
 ## Camera observations
 
-The [drone config](../configs/env/isaaclab_drone.yaml) expects a depth image
-in meters `[B, 48, 80, 1]` and a state vector `[B, 15]`. We clip depth to
-`[0.6, 6.0]` m and map it linearly to `[0, 255]` for storage in replay.
+The [point-to-point config](../configs/env/isaaclab_point_to_point.yaml)
+uses depth in meters `[B, 64, 64, 1]` and a state vector `[B, 9]` containing
+acceleration, angular velocity and the relative goal, all in the body frame.
+We compute the goal vector from the simulator's position and orientation.
+The separate [drone config](../configs/env/isaaclab_drone.yaml) specifies
+a proposed 48 x 80 camera and 15 state inputs. Its task ID is a placeholder.
+
+We clip depth to the configured range (0-10 m for point-to-point flight)
+and map it linearly to `[0, 255]` for storage in replay.
 NaN and positive infinity map to 255, negative infinity to 0.
 [Dreamer](../dreamer.py) divides the image by 255 before encoding it.
 

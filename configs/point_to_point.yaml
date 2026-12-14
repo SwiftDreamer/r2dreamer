@@ -1,0 +1,15 @@
+defaults:
+  - configs
+  - override env: isaaclab_point_to_point
+  - _self_
+
+logdir: logdir/point_to_point/${now:%Y-%m-%d}/${now:%H-%M-%S}
+batch_size: 4
+batch_length: 32
+buffer:
+  max_size: 10000
+  storage_device: cpu
+model:
+  compile: false
+trainer:
+  update_log_every: 100
