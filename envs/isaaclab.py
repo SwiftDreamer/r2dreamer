@@ -179,6 +179,18 @@ def _resize_images(images: torch.Tensor, target_size: tuple[int, int]) -> torch.
     return x
 
 
+def _depth_to_uint8(depth: torch.Tensor, near: float, far: float) -> torch.Tensor:
+    """Encode floating-point depth in meters as uint8. Shape [B, H, W, 1]."""
+    if depth.ndim != 4 or depth.shape[-1] != 1:
+        raise ValueError(f"Expected depth of shape [B, H, W, 1], got {tuple(depth.shape)}")
+    if not depth.is_floating_point():
+        raise ValueError(f"Expected floating-point depth in meters, got {depth.dtype}")
+
+    depth = torch.nan_to_num(depth.float(), nan=far, posinf=far, neginf=near)
+    depth = depth.clamp(near, far)
+    return ((depth - near) / (far - near) * 255.0).round().to(torch.uint8)
+
+
 class IsaacLabVecEnv:
     """ParallelEnv-compatible wrapper around a vectorized IsaacLab env (all tensors on GPU)."""
 
@@ -188,6 +200,7 @@ class IsaacLabVecEnv:
         simulation_app: Any | None = None,
         sim_ctx: Any | None = None,
         image_size: tuple[int, int] | None = None,
+        depth_range: tuple[float, float] | None = None,
     ):
         self._env = env
         self._unwrapped_env = env.unwrapped
@@ -198,6 +211,15 @@ class IsaacLabVecEnv:
         self._num_envs: int = self._unwrapped_env.num_envs
         self._device: torch.device = self._unwrapped_env.device
         self._has_tiled_camera: bool = getattr(self._unwrapped_env, "_has_tiled_camera", False)
+        self._depth_range: tuple[float, float] | None = None
+
+        if depth_range is not None:
+            near, far = map(float, depth_range)
+            if not 0.0 <= near < far:
+                raise ValueError(f"depth_range must satisfy 0 <= near < far, got {depth_range}.")
+            if self._has_tiled_camera:
+                raise ValueError("tiled_camera already encodes depth as uint8")
+            self._depth_range = (near, far)
 
         # IsaacLab requires reset() before the first step().
         reset_obs, _ = self._env.reset()
@@ -264,11 +286,13 @@ class IsaacLabVecEnv:
         return gym.spaces.Box(-1.0, 1.0, shape=shape, dtype=np.float32)
 
     def _process_obs(self, obs_dict: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
-        """Fix dtypes, resize images, lift 1-D → (B,1)."""
+        """Prepare a batch of observations for replay."""
         data: dict[str, torch.Tensor] = {}
         for key, val in obs_dict.items():
             if val.dtype == torch.float64:
                 val = val.float()
+            if key == "image" and self._depth_range is not None:
+                val = _depth_to_uint8(val, *self._depth_range)
             if key == "image" and self._image_size is not None and val.ndim == 4:
                 h, w = self._image_size
                 if val.shape[1] != h or val.shape[2] != w:
