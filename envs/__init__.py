@@ -1,13 +1,18 @@
-import atexit
+import contextlib
+
+import omegaconf
 
 from . import parallel, wrappers
 
 
-def make_envs(config):
+def make_envs(config: omegaconf.DictConfig) -> contextlib.AbstractContextManager[tuple]:
+    """Create the training and evaluation environments."""
     suite = config.task.split("_", 1)[0]
 
     if suite == "isaaclab":
-        return _make_isaaclab_envs(config)
+        from . import isaaclab
+
+        return isaaclab.make_envs(config)
 
     def env_constructor(idx):
         return lambda: make_env(config, idx)
@@ -18,65 +23,7 @@ def make_envs(config):
         if config.eval_episode_num > 0
         else None
     )
-    obs_space = train_envs.observation_space
-    act_space = train_envs.action_space
-    return train_envs, eval_envs, obs_space, act_space
-
-
-def _make_isaaclab_envs(config):
-    if int(config.eval_episode_num) > 0:
-        raise ValueError(
-            "IsaacLab environments do not support separate eval envs yet. Set eval_episode_num: 0 in the env config."
-        )
-
-    headless = getattr(config, "headless", True)
-    sim_app = None
-    sim_ctx = None
-
-    try:
-        from isaaclab.app import launch_simulation
-    except ImportError:
-        launch_simulation = None
-
-    if launch_simulation is not None:
-        # IsaacLab 3.0+: let launch_simulation pick kitless vs Kit automatically so Warp-rendered
-        # tasks avoid starting Omniverse Kit RTX (which slows CUDA kernel launches ~12x).
-        import isaaclab_tasks  # noqa: F401
-        from isaaclab_tasks.utils import parse_env_cfg
-
-        gym_id = str(config.task).split("_", 1)[1]
-        env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=int(config.env_num))
-        sim_ctx = launch_simulation(env_cfg, {"headless": headless})
-        sim_ctx.__enter__()
-        from envs.isaaclab import IsaacLabVecEnv, create_isaaclab_env
-
-        raw_env = create_isaaclab_env(config, env_cfg=env_cfg)
-    else:
-        # IsaacLab 2.x fallback: AppLauncher must be created before any isaaclab.* module is imported.
-        from isaaclab.app import AppLauncher
-
-        launcher = AppLauncher(headless=headless, enable_cameras=True)
-        sim_app = launcher.app
-        from envs.isaaclab import IsaacLabVecEnv, create_isaaclab_env
-
-        raw_env = create_isaaclab_env(config)
-
-    depth_range = getattr(config, "depth_range", None)
-    train_envs = IsaacLabVecEnv(
-        raw_env,
-        simulation_app=sim_app,
-        sim_ctx=sim_ctx,
-        image_size=tuple(config.size),
-        depth_range=tuple(depth_range) if depth_range is not None else None,
-    )
-
-    atexit.register(train_envs.close)
-
-    eval_envs = None  # Not supported yet for IsaacLab.
-
-    obs_space = train_envs.observation_space
-    act_space = train_envs.action_space
-    return train_envs, eval_envs, obs_space, act_space
+    return contextlib.nullcontext((train_envs, eval_envs))
 
 
 def make_env(config, id):

@@ -19,14 +19,12 @@ docker build -t r2dreamer:dmc .
 # DMC + Atari
 docker build --build-arg EXTRAS="dmc,atari" -t r2dreamer:dmc-atari .
 
-# All environments
+# All standalone benchmarks
 docker build --build-arg EXTRAS=all -t r2dreamer:all .
-
-# IsaacLab only
-docker build --build-arg EXTRAS=isaaclab -t r2dreamer:isaaclab .
 ```
 
-Available extras: `dmc`, `atari`, `crafter`, `metaworld`, `memorymaze`, `isaaclab`, `all`.
+The available environments are `dmc`, `atari`, `crafter`, `metaworld`, `memorymaze` and `all`.
+[Isaac Lab 3](../README.md#isaac-lab-3) uses the separate SURF image.
 
 You can replace the `-t` argument with any image name you like.
 

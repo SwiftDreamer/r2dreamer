@@ -34,7 +34,6 @@ atari = ["ale_py==0.11.2", "opencv-python==4.7.0.72"]
 crafter = ["crafter==1.8.0"]
 metaworld = ["metaworld==3.0.0", "mujoco==3.3.0"]
 memorymaze = ["memory_maze==1.0.3", "mujoco==3.3.0", "dm_control==1.0.28", "gym==0.26.2"]
-isaaclab = ["isaaclab[isaacsim,all]==2.3.2"]
 all = ["r2dreamer[dmc,atari,crafter,metaworld,memorymaze]"]
 
 [dependency-groups]
@@ -45,19 +44,8 @@ include = ["envs*", "optim*"]
 
 [tool.uv]
 conflicts = [
-    [{ extra = "xpu" }, { extra = "cuda" }, { extra = "isaaclab" }],
+    [{ extra = "xpu" }, { extra = "cuda" }],
 ]
-# Always applied globally (uv has no per-extra scoping), but only has
-# practical effect when the isaaclab extra pulls in isaacsim-core, which
-# hard-pins torch==2.7.0, packaging==23.0, and pywin32 unconditionally.
-override-dependencies = [
-    "packaging>=25.0,<26.0",
-    "pywin32==306; sys_platform == 'win32'",
-]
-# flatdict (pulled in by isaaclab) ships only an sdist whose setup.py imports
-# pkg_resources, removed in setuptools 81. uv locks every extra at once, so
-# this breaks `uv lock`/`uv run` even when isaaclab is never installed.
-build-constraint-dependencies = ["setuptools<81"]
 
 # GPU backend indexes (x86_64 Linux): pick via `--extra xpu` (Intel) or `--extra cuda` (NVIDIA).
 [[tool.uv.index]]

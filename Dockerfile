@@ -31,8 +31,7 @@ WORKDIR /workspace
 # Examples:
 #   docker build --build-arg EXTRAS=dmc            ...   # DMC only
 #   docker build --build-arg EXTRAS="dmc,atari"    ...   # DMC + Atari
-#   docker build --build-arg EXTRAS=all            ...   # everything
-#   docker build --build-arg EXTRAS=isaaclab       ...   # IsaacLab
+#   docker build --build-arg EXTRAS=all            ...   # all standalone benchmarks
 # Default: dmc
 # ---------------------------------------------------------------------------
 ARG EXTRAS=dmc
@@ -42,7 +41,7 @@ COPY pyproject.toml .
 RUN IFS=',' ; set -- $EXTRAS ; \
     extra_flags="" ; \
     for e in "$@"; do extra_flags="$extra_flags --extra $e"; done ; \
-    uv pip install --system --no-project $extra_flags -r pyproject.toml --no-build-isolation-package flatdict
+    uv pip install --system --no-project $extra_flags -r pyproject.toml
 
 # Set the default MuJoCo rendering backend to EGL, which is compatible with headless
 # environments and does not require a display server.

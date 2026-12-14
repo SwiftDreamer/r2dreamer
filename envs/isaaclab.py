@@ -1,34 +1,44 @@
 from __future__ import annotations
 
+import contextlib
+from collections.abc import Iterator
 from typing import Any
 
 import gymnasium as gym
 import numpy as np
+import omegaconf
 import torch
 import torch.nn.functional as F
 from tensordict import TensorDict
 
 
-def create_isaaclab_env(config: Any, env_cfg: Any = None) -> Any:
-    """Create a patched IsaacLab gym env. Simulation runtime must already be launched."""
-    import isaaclab_tasks  # noqa: F401  — registers gym entries
+@contextlib.contextmanager
+def make_envs(config: omegaconf.DictConfig) -> Iterator[tuple[IsaacLabVecEnv, None]]:
+    """Launch Isaac Lab and close the environment before shutting down the simulator."""
+    if config.eval_episode_num > 0:
+        raise ValueError("Isaac Lab requires eval_episode_num: 0.")
+
+    from isaaclab.app import launch_simulation
     from isaaclab_tasks.utils import parse_env_cfg
 
-    # "isaaclab_Isaac-Cartpole-RGB-Camera-Direct-v0" → "Isaac-Cartpole-RGB-Camera-Direct-v0"
-    gym_id = str(config.task).split("_", 1)[1]
-    if env_cfg is None:
-        env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=int(config.env_num))
-    env = gym.make(gym_id, cfg=env_cfg)
-    _patch_env(env.unwrapped)
+    gym_id = config.task.split("_", 1)[1]
+    env_cfg = parse_env_cfg(gym_id, device=config.device, num_envs=config.env_num)
+    env_cfg.seed = config.seed
+    depth_range = getattr(config, "depth_range", None)
 
-    return env
+    with launch_simulation(env_cfg, {"headless": config.headless}):
+        with gym.make(gym_id, cfg=env_cfg) as env:
+            _patch_env(env.unwrapped)
+            train_envs = IsaacLabVecEnv(
+                env,
+                image_size=tuple(config.size),
+                depth_range=tuple(depth_range) if depth_range is not None else None,
+            )
+            yield train_envs, None
 
 
 def _patch_env(env: Any) -> None:
-    """Defer IsaacLab's auto-reset by one step to preserve terminal obs for WM training.
-
-    Also injects tiled_camera images into the observation dict when available.
-    """
+    """Keep the last observation of each episode and reset on the next step."""
     from isaaclab.envs import DirectRLEnv, ManagerBasedRLEnv
 
     if not isinstance(env, DirectRLEnv) and not isinstance(env, ManagerBasedRLEnv):
@@ -39,88 +49,37 @@ def _patch_env(env: Any) -> None:
 
     class _DeferredResetEnv(original_cls):
         _has_tiled_camera = has_camera
+        _pending_reset: torch.Tensor | None = None
 
-        # True only while super().step() is running; gates _reset_idx interception.
-        _block_reset: bool = False
-
-        # ---- core override: deferred reset logic --------------------------
-
-        def _reset_idx(self, env_ids):
-            # Block auto-resets triggered by the parent step() call so that terminal obs are preserved.
-            if not self._block_reset:
+        def _reset_idx(self, env_ids: torch.Tensor) -> None:
+            # allow explicit resets outside step()
+            if self._pending_reset is None:
                 super()._reset_idx(env_ids)
-                return
 
-        def step(self, action: torch.Tensor, done: torch.Tensor | None = None):
-            """Step with explicit reset control via the trainer's ``done`` flag.
-
-            1. Run the parent step() with all auto-resets intercepted so that
-               terminal observations are preserved.
-            2. Explicitly reset envs marked ``done`` by the trainer (previous
-               step's terminations) and overwrite their obs with initial obs.
-            """
-            # Zero actions for done envs so the unavoidable junk step on terminal state stays neutral.
-            if done is not None:
-                action = torch.where(done.unsqueeze(-1), torch.zeros_like(action), action)
-
-            # Run parent step(); _reset_idx calls are intercepted above.
-            self._block_reset = True
-            result = super().step(action)
-            self._block_reset = False
-
-            # Explicitly reset envs that the trainer marked as done.
-            if done is not None and done.any():
-                reset_ids = done.nonzero(as_tuple=False).squeeze(-1)
-
-                # Correct IsaacLab's internal flags — returned via result as terminated/truncated.
+        def _reset_envs_from_buffer(self) -> torch.Tensor:
+            """Reset the environments that finished on the previous step."""
+            reset_ids = self._pending_reset
+            assert reset_ids is not None
+            if len(reset_ids):
                 self.reset_terminated[reset_ids] = False
                 self.reset_time_outs[reset_ids] = False
                 self.reset_buf[reset_ids] = False
+                super()._reset_idx(reset_ids)
+            return reset_ids
 
-                # Roll back the history append done by super().step()'s compute(update_history=True)
-                # so the post-reset recompute below can refill reset envs via is_first_push without
-                # double-appending for non-reset envs.
-                # NOTE: touches CircularBuffer private fields (_pointer, _num_pushes,
-                # _group_obs_term_history_buffer). Tied to IsaacLab 2.3.2 (pinned in
-                # pyproject.toml). Re-validate this block when bumping IsaacLab.
-                om = getattr(self, "observation_manager", None)
-                if om is not None:
-                    for group_buffers in om._group_obs_term_history_buffer.values():
-                        for cb in group_buffers.values():
-                            if cb._buffer is None:
-                                continue
-                            cb._pointer = (cb._pointer - 1) % cb.max_length
-                            cb._num_pushes -= 1
-
-                # Actually reset here.
-                original_cls._reset_idx(self, reset_ids)
-                # IsaacLab 3.0 removed SimulationContext.has_rtx_sensors(); fall back to tiled_camera presence.
-                has_rtx = self.sim.has_rtx_sensors() if hasattr(self.sim, "has_rtx_sensors") else self._has_tiled_camera
-                num_rerenders = getattr(self.cfg, "num_rerenders_on_reset", 0)
-                if has_rtx and num_rerenders > 0 and hasattr(self.sim, "render"):
-                    for _ in range(num_rerenders):
-                        self.sim.render()
-
-                # Refresh obs_buf with initial obs for reset envs. For ManagerBased envs we
-                # re-run compute(update_history=True) so reset envs' history is filled via
-                # is_first_push (matching default IsaacLab semantics).
-                if om is not None:
-                    # om.compute() returns a fresh dict, so rebuild result to point to it.
-                    self.obs_buf = om.compute(update_history=True)
-                    result = (self.obs_buf, *result[1:])
-                else:
-                    initial_obs = original_cls._get_observations(self)
-                    for k, v in initial_obs.items():
-                        self.obs_buf[k][reset_ids] = v[reset_ids]
+        def step(self, action: torch.Tensor, done: torch.Tensor) -> tuple:
+            """Step with actions [B, A] and the previous step's boolean done mask [B]."""
+            action = torch.where(done.unsqueeze(-1), torch.zeros_like(action), action)
+            self._pending_reset = done.nonzero(as_tuple=False).squeeze(-1).int()
+            try:
+                result = super().step(action)
+            finally:
+                self._pending_reset = None
 
             if self._has_tiled_camera:
                 return (self._inject_camera_obs(result[0]), *result[1:])
-
             return result
 
-        # ---- observation helpers ------------------------------------------
-
-        # Preferred camera data types in priority order: color first, then depth-like.
         _CAMERA_DATA_TYPES = (
             "rgb",
             "rgba",
@@ -167,6 +126,20 @@ def _patch_env(env: Any) -> None:
     _DeferredResetEnv.__qualname__ = _DeferredResetEnv.__name__
     env.__class__ = _DeferredResetEnv
 
+    if isinstance(env, ManagerBasedRLEnv):
+        # reset before appending to history so the other environments advance only once
+        compute = env.observation_manager.compute
+
+        def compute_after_reset(update_history: bool = False) -> dict:
+            if update_history and env._pending_reset is not None:
+                reset_ids = env._reset_envs_from_buffer()
+                if len(reset_ids) and env.has_rtx_sensors:
+                    for _ in range(env.cfg.num_rerenders_on_reset):
+                        env.sim.render()
+            return compute(update_history=update_history)
+
+        env.observation_manager.compute = compute_after_reset
+
 
 def _resize_images(images: torch.Tensor, target_size: tuple[int, int]) -> torch.Tensor:
     """Resize (N,H,W,C) batch on GPU via bilinear interpolation, preserving dtype."""
@@ -197,16 +170,10 @@ class IsaacLabVecEnv:
     def __init__(
         self,
         env: Any,
-        simulation_app: Any | None = None,
-        sim_ctx: Any | None = None,
         image_size: tuple[int, int] | None = None,
         depth_range: tuple[float, float] | None = None,
     ):
-        self._env = env
         self._unwrapped_env = env.unwrapped
-        self._app = simulation_app
-        self._sim_ctx = sim_ctx
-        self._closed = False
         self._image_size = tuple(image_size) if image_size is not None else None
         self._num_envs: int = self._unwrapped_env.num_envs
         self._device: torch.device = self._unwrapped_env.device
@@ -221,16 +188,12 @@ class IsaacLabVecEnv:
                 raise ValueError("tiled_camera already encodes depth as uint8")
             self._depth_range = (near, far)
 
-        # IsaacLab requires reset() before the first step().
-        reset_obs, _ = self._env.reset()
+        reset_obs, _ = env.reset()
         if self._has_tiled_camera and isinstance(reset_obs, dict):
             reset_obs = self._unwrapped_env._inject_camera_obs(reset_obs)
 
-        # Build and cache spaces once (avoid re-creation on every property access).
         self._observation_space = self._build_observation_space(reset_obs)
         self._action_space = self._build_action_space()
-
-    # --- ParallelEnv-compatible interface ---
 
     @property
     def env_num(self) -> int:
@@ -303,36 +266,31 @@ class IsaacLabVecEnv:
         return data
 
     def step(self, action: torch.Tensor, done: torch.Tensor) -> tuple[TensorDict, torch.Tensor]:
-        """Step all envs and return (TensorDict(B,), episode_done(B,)) on GPU.
+        """Step all environments and collect one transition per environment.
 
-        _DeferredResetEnv preserves terminal obs and resets ``done`` envs with
-        initial obs. This wrapper sets ``is_first`` and zeros reward, mirroring ParallelEnv.
+        Args:
+            action: continuous actions [B, A] in [-1, 1]
+            done: boolean mask [B] of episodes that ended on the previous step
+
+        Returns:
+            A batch of transitions and the boolean mask [B] for the next step.
         """
-
-        # Call the unwrapped (patched) env directly so that the ``done``
-        # flag reaches ``_DeferredResetEnv.step()``.
         action = action.to(self._device)
         done = done.to(self._device)
         obs_dict, reward, terminated, truncated, extras = self._unwrapped_env.step(action, done=done)
-
-        # _DeferredResetEnv.step already zeroed reset_terminated/reset_time_outs in-place for ``done`` envs.
         episode_done = terminated | truncated
 
         data = self._process_obs(obs_dict)
-
-        # Trainer's ``done`` flags become ``is_first``; these envs were reset
-        # by _DeferredResetEnv during this step(), so obs are already initial.
         data["is_first"] = done.unsqueeze(-1)
         data["is_terminal"] = terminated.unsqueeze(-1)
         data["is_last"] = episode_done.unsqueeze(-1)
 
-        # Zero reward for is_first envs (no meaningful action produced this obs).
+        # the initial observation has no preceding action
         reward_out = reward.float()
         if done.any():
             reward_out = torch.where(done, torch.zeros_like(reward_out), reward_out)
         data["reward"] = reward_out.unsqueeze(-1)
 
-        # Forward log_* tensors from top-level extras (DirectRL) and extras["log"] sub-dict (ManagerBased).
         log_extras = extras.get("log", {}) if isinstance(extras, dict) else {}
         log_items = {k: v for k, v in extras.items() if k.startswith("log_")}
         log_items.update({f"log_{k}": v for k, v in log_extras.items()})
@@ -347,15 +305,3 @@ class IsaacLabVecEnv:
 
         td = TensorDict(data, batch_size=(self._num_envs,), device=self._device)
         return td, episode_done
-
-    def close(self) -> None:
-        """Close env and shut down SimulationApp / launch_simulation context."""
-        if self._closed:
-            return
-        self._closed = True
-        if hasattr(self._env, "close"):
-            self._env.close()
-        if self._app is not None:
-            self._app.close()
-        if self._sim_ctx is not None:
-            self._sim_ctx.__exit__(None, None, None)

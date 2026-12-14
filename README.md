@@ -1,43 +1,46 @@
-## R2-Dreamer: Redundancy-Reduced World Models without Decoders or Augmentation
+# DreamerV3 for drone navigation
 
-This repository provides the official implementation of [R2-Dreamer][r2dreamer] (ICLR 2026), a decoder-free, augmentation-free world model with redundancy-reducing regularization on latent representations. It also includes an efficient PyTorch DreamerV3 reproduction that trains **~5x faster** than a widely used [codebase][dreamerv3-torch], along with other baselines. Selecting R2-Dreamer via the config provides an additional **~1.6x speedup** over this baseline.
+We're adapting the PyTorch implementation of DreamerV3 from [R2-Dreamer][r2dreamer]
+for point-goal navigation. The drone gets the position of the goal relative to
+itself at each step. We'd like it to learn to get there without flying into
+anything, even in an environment it hasn't seen before.
 
-## Instructions
+## Isaac Lab 3
 
-Install dependencies. This repository is tested with Ubuntu 24.04 and Python 3.11.
+Use the [SURF runtime](https://github.com/SwiftDreamer/surf-prototyping) for
+Isaac Lab training. Set `SURF_PROJECT` in the runtime's `.env` to the absolute
+path of this checkout. The container mounts it at `/work` and supplies Python
+3.12, PyTorch and Isaac Lab.
 
-Installing via a virtual env like [uv](https://docs.astral.sh/uv/) is recommended. If you prefer Docker, follow [`docs/docker.md`](docs/docker.md).
+From `surf-prototyping/`, run Cartpole with a camera.
 
 ```bash
-# Select the environments you need, or use "all" to install everything.
-# Available extras: dmc, atari, crafter, metaworld, memorymaze, isaaclab, all
+./sim python /work/train.py --config-name=isaac_cartpole
+```
+
+See [Isaac Lab observations and resets](docs/isaaclab_env.md) for what goes into replay.
+
+## Other environments
+
+Use Python 3.11 for the standalone benchmark dependencies. See
+[Docker setup](docs/docker.md) for the corresponding container.
+
+```bash
+# Select dmc, atari, crafter, metaworld, memorymaze or all
 pip install -e ".[dmc,metaworld]"
 ```
 
-Run training on default settings:
+The default task is `dmc_walker_walk`. Run TensorBoard in a second terminal
+to follow training.
 
 ```bash
 python3 train.py logdir=./logdir/test
-```
-
-Monitoring results:
-```bash
 tensorboard --logdir ./logdir
 ```
 
-Switching algorithms:
+See [tensor shapes](docs/tensor_shapes.md) for the notation we use in the code.
 
-```bash
-# Choose an algorithm via model.rep_loss:
-# r2dreamer|dreamer|infonce|dreamerpro
-python3 train.py model.rep_loss=r2dreamer
-```
-
-For easier code reading, inline tensor shape annotations are provided. See [`docs/tensor_shapes.md`](docs/tensor_shapes.md).
-
-
-## Available Benchmarks
-At the moment, the following benchmarks are available in this repository.
+## Benchmarks
 
 | Environment        | Observation | Action | Budget | Description |
 |-------------------|---|---|---|-----------------------|
@@ -48,12 +51,12 @@ At the moment, the following benchmarks are available in this repository.
 | [Atari 100k](https://github.com/Farama-Foundation/Arcade-Learning-Environment) | Image | Discrete |400K| 26 Atari games. |
 | [Crafter](https://github.com/danijar/crafter) | Image | Discrete |1M| Survival environment to evaluates diverse agent abilities.|
 | [Memory Maze](https://github.com/jurgisp/memory-maze) | Image |Discrete |100M| 3D mazes to evaluate RL agents' long-term memory.|
-| [IsaacLab](https://github.com/isaac-sim/IsaacLab) | State / Image | Continuous | 0.5M–1M | GPU-parallelized robotic simulation. |
+| [Isaac Lab 3](https://github.com/isaac-sim/IsaacLab) | State / Image | Continuous | 0.5M-1M | Cartpole with state observations or camera images. |
 
 Use Hydra to select a benchmark and a specific task using `env` and `env.task`, respectively.
 
 ```bash
-python3 train.py ... env=dmc_vision env.task=dmc_walker_walk
+python3 train.py env=dmc_vision env.task=dmc_walker_walk
 ```
 
 ## Headless rendering
@@ -81,10 +84,6 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-## Troubleshooting
-
-If you encounter installation or runtime issues, please refer to our [Troubleshooting Guide](docs/troubleshooting.md).
-
 ## Citation
 
 If you find this code useful, please consider citing:
@@ -100,5 +99,4 @@ url={https://openreview.net/forum?id=Je2QqXrcQq}
 }
 ```
 
-[r2dreamer]: https://openreview.net/forum?id=Je2QqXrcQq&referrer=%5BAuthor%20Console%5D(%2Fgroup%3Fid%3DICLR.cc%2F2026%2FConference%2FAuthors%23your-submissions)
-[dreamerv3-torch]: https://github.com/NM512/dreamerv3-torch
+[r2dreamer]: https://openreview.net/forum?id=Je2QqXrcQq
